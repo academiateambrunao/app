@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Login - FitApp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#38e07b",
+            "background-light": "#f6f8f7",
+            "background-dark": "#122017",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem", 
+            "lg": "0.5rem", 
+            "xl": "0.75rem", 
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+    }
+    body { min-height: max(884px, 100dvh); }
+  </style>
+</head>
+<body class="bg-background-dark font-display">
+  <div class="relative flex h-screen w-full flex-col items-center justify-center bg-black/60 p-4">
+    <div class="animate-fade-in-up relative w-full max-w-sm overflow-hidden rounded-2xl bg-[#1A1A2E] shadow-2xl">
+      
+      <!-- Logo -->
+      <div class="flex justify-center mb-8 pt-8">
+        <div class="flex items-center justify-center h-20 w-20 rounded-full bg-primary/20 text-primary">
+          <span class="material-symbols-outlined text-4xl">fitness_center</span>
+        </div>
+      </div>
+      
+      <!-- Toggle Login/Signup -->
+      <div class="flex w-full grow bg-[#122118] @container p-4">
+        <div class="w-full gap-1 overflow-hidden bg-transparent @[480px]:gap-2 rounded-lg flex flex-col">
+          <div class="flex px-4 py-3">
+            <div class="flex h-10 flex-1 items-center justify-center rounded-lg bg-[#264532] p-1">
+              <label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-[#1b3124] has-[:checked]:shadow-[0_0_4px_rgba(0,0,0,0.1)] has-[:checked]:text-white text-[#96c5a9] text-sm font-medium leading-normal">
+                <span class="truncate">Login</span>
+                <input checked class="invisible w-0" id="login-tab" name="auth-toggle" type="radio" value="Login" onclick="showLogin()"/>
+              </label>
+              <label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-[#1b3124] has-[:checked]:shadow-[0_0_4px_rgba(0,0,0,0.1)] has-[:checked]:text-white text-[#96c5a9] text-sm font-medium leading-normal">
+                <span class="truncate">Sign Up</span>
+                <input class="invisible w-0" id="signup-tab" name="auth-toggle" type="radio" value="Sign Up" onclick="showSignup()"/>
+              </label>
+            </div>
+          </div>
+          
+          <!-- Login Form -->
+          <div id="login-form">
+            <div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+              <label class="flex flex-col min-w-40 flex-1">
+                <p class="text-white text-base font-medium leading-normal pb-2">Email</p>
+                <input id="login-email" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#366348] bg-[#1b3124] focus:border-primary h-14 placeholder:text-[#96c5a9] p-[15px] text-base font-normal leading-normal" placeholder="Digite seu email"/>
+              </label>
+            </div>
+            <div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+              <label class="flex flex-col min-w-40 flex-1">
+                <p class="text-white text-base font-medium leading-normal pb-2">Senha</p>
+                <div class="flex w-full flex-1 items-stretch rounded-lg">
+                  <input id="login-password" type="password" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#366348] bg-[#1b3124] focus:border-primary h-14 placeholder:text-[#96c5a9] p-[15px] rounded-r-none border-r-0 pr-2 text-base font-normal leading-normal" placeholder="Digite sua senha"/>
+                  <div class="text-[#96c5a9] flex border border-[#366348] bg-[#1b3124] items-center justify-center pr-[15px] rounded-r-lg border-l-0">
+                    <span class="material-symbols-outlined cursor-pointer" onclick="togglePassword('login-password')">visibility</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+            <div class="px-4 mt-2">
+              <a class="text-sm text-primary hover:underline" href="#">Esqueceu a senha?</a>
+            </div>
+            <div class="flex px-4 py-3 mt-4">
+              <button onclick="handleLogin()" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-primary text-[#122118] text-base font-bold leading-normal tracking-[0.015em]">
+                <span class="truncate">Entrar</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Signup Form -->
+          <div class="hidden" id="signup-form">
+            <div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+              <label class="flex flex-col min-w-40 flex-1">
+                <p class="text-white text-base font-medium leading-normal pb-2">Nome Completo</p>
+                <input id="signup-name" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#366348] bg-[#1b3124] focus:border-primary h-14 placeholder:text-[#96c5a9] p-[15px] text-base font-normal leading-normal" placeholder="Digite seu nome completo"/>
+              </label>
+            </div>
+            <div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+              <label class="flex flex-col min-w-40 flex-1">
+                <p class="text-white text-base font-medium leading-normal pb-2">Email</p>
+                <input id="signup-email" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#366348] bg-[#1b3124] focus:border-primary h-14 placeholder:text-[#96c5a9] p-[15px] text-base font-normal leading-normal" placeholder="Digite seu email"/>
+              </label>
+            </div>
+            <div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+              <label class="flex flex-col min-w-40 flex-1">
+                <p class="text-white text-base font-medium leading-normal pb-2">Senha</p>
+                <div class="flex w-full flex-1 items-stretch rounded-lg">
+                  <input id="signup-password" type="password" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#366348] bg-[#1b3124] focus:border-primary h-14 placeholder:text-[#96c5a9] p-[15px] rounded-r-none border-r-0 pr-2 text-base font-normal leading-normal" placeholder="Crie uma senha"/>
+                  <div class="text-[#96c5a9] flex border border-[#366348] bg-[#1b3124] items-center justify-center pr-[15px] rounded-r-lg border-l-0">
+                    <span class="material-symbols-outlined cursor-pointer" onclick="togglePassword('signup-password')">visibility</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+            <div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+              <label class="flex flex-col min-w-40 flex-1">
+                <p class="text-white text-base font-medium leading-normal pb-2">Confirmar Senha</p>
+                <input id="signup-confirm-password" type="password" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#366348] bg-[#1b3124] focus:border-primary h-14 placeholder:text-[#96c5a9] p-[15px] text-base font-normal leading-normal" placeholder="Confirme sua senha"/>
+              </label>
+            </div>
+            <div class="flex px-4 py-3 mt-4">
+              <button onclick="handleSignup()" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-primary text-[#122118] text-base font-bold leading-normal tracking-[0.015em]">
+                <span class="truncate">Criar Conta</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Social Login -->
+          <div class="flex items-center px-4 py-3 my-4">
+            <hr class="w-full border-t border-[#366348]"/>
+            <p class="px-3 text-sm text-[#96c5a9] whitespace-nowrap">Ou continue com</p>
+            <hr class="w-full border-t border-[#366348]"/>
+          </div>
+          
+          <div class="flex justify-center gap-4 px-4 py-3">
+            <button onclick="handleGoogleLogin()" class="flex items-center justify-center w-14 h-14 rounded-full bg-[#1b3124] border border-[#366348] text-white hover:bg-[#264532] transition-colors">
+              <svg class="w-6 h-6" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20s20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z" fill="#FFC107"/>
+                <path d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z" fill="#FF3D00"/>
+                <path d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z" fill="#4CAF50"/>
+                <path d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z" fill="#1976D2"/>
+              </svg>
+            </button>
+            <button onclick="handleFacebookLogin()" class="flex items-center justify-center w-14 h-14 rounded-full bg-[#1b3124] border border-[#366348] text-white hover:bg-[#264532] transition-colors">
+              <svg class="w-6 h-6" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 5A19 19 0 1 0 24 43A19 19 0 1 0 24 5Z" fill="#039be5"/>
+                <path d="M26.572,29.036h4.917l0.772-4.995h-5.69v-2.73c0-2.075,0.678-3.915,2.619-3.915h3.119v-4.359c-0.548-0.074-1.707-0.236-3.897-0.236c-4.573,0-7.261,2.735-7.261,7.361v3.311h-4.893v4.995h4.893v11.611h6.012V29.036z" fill="#fff"/>
+              </svg>
+            </button>
+            <button class="flex items-center justify-center w-14 h-14 rounded-full bg-[#1b3124] border border-[#366348] text-white hover:bg-[#264532] transition-colors">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 4.453c-2.484 0-2.773.01-3.746.055-1.156.05-1.945.246-2.637.523-.742.293-1.32.68-1.906 1.266-.586.586-.973 1.164-1.266 1.906-.277.692-.473 1.481-.523 2.637C5.86 13.227 5.85 13.516 5.85 16s.01 2.773.055 3.746c.05 1.156.246 1.945.523 2.637.293.742.68 1.32 1.266 1.906.586.586 1.164.973 1.906 1.266.692.277 1.48.473 2.637.523 1.13.048 1.403.056 3.75.056s2.62-.008 3.75-.056c1.156-.05 1.945-.246 2.637-.523.742-.293 1.32-.68 1.906-1.266.586-.586.973-1.164 1.266-1.906.277-.692.473-1.48.523-2.637.045-.973.055-1.262.055-3.746s-.01-2.773-.055-3.746c-.05-1.156-.246-1.945-.523-2.637-.293-.742-.68-1.32-1.266-1.906-.586-.586-1.164-.973-1.906-1.266-.692-.277-1.48-.473-2.637-.523C18.773 4.463 18.484 4.453 16 4.453zm0 2.14c2.44 0 2.72.01 3.676.054.91.04 1.5.223 1.94.39.51.192.88.438 1.27.828.39.39.636.76.828 1.27.168.44.35 1.03.39 1.94.045.956.055 1.235.055 3.676s-.01 2.72-.055 3.676c-.04 1.02-.234 1.63-.418 2.1-.19.48-.45 1.02-.855 1.426-.406.406-.946.666-1.426.855-.47.184-1.08.378-2.1.418-.956.044-1.236.054-3.676.054s-2.72-.01-3.676-.054c-1.02-.04-1.63-.234-2.1-.418-.48-.19-1.02-.45-1.426-.855-.406-.406-.666-.946-.855-1.426-.184-.47-.378-1.08-.418-2.1-.044-.956-.054-1.236-.054-3.676s.01-2.72.054-3.676c.04-1.02.234-1.63.418-2.1.19-.48.45-1.02.855-1.426.406-.406.946-.666 1.426-.855.47-.184 1.08-.378 2.1-.418C13.28 6.602 13.56 6.593 16 6.593zm0 4.14c-2.973 0-5.383 2.41-5.383 5.383s2.41 5.383 5.383 5.383 5.383-2.41 5.383-5.383-2.41-5.383-5.383-5.383zm0 8.625c-1.79 0-3.242-1.453-3.242-3.242s1.453-3.242 3.242-3.242 3.242 1.453 3.242 3.242-1.453 3.242-3.242 3.242zM22.95 8.242c-.742 0-1.344.602-1.344 1.344s.602 1.344 1.344 1.344 1.344-.602 1.344-1.344-.602-1.344-1.344-1.344z"/>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="text-center text-xs text-[#96c5a9] px-4 py-3">
+            Ao continuar, você concorda com nossos <a class="underline text-primary" href="#">Termos de Serviço</a> e <a class="underline text-primary" href="#">Política de Privacidade</a>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { registerUser, loginUser, loginWithGoogle, loginWithFacebook } from './js/auth.js';
+    
+    // Toggle entre login e signup
+    window.showLogin = function() {
+      document.getElementById('login-form').classList.remove('hidden');
+      document.getElementById('signup-form').classList.add('hidden');
+    }
+    
+    window.showSignup = function() {
+      document.getElementById('login-form').classList.add('hidden');
+      document.getElementById('signup-form').classList.remove('hidden');
+    }
+    
+    // Toggle senha
+    window.togglePassword = function(inputId) {
+      const input = document.getElementById(inputId);
+      const icon = input.nextElementSibling.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+    
+    // Handle Login
+    window.handleLogin = async function() {
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      
+      if (!email || !password) {
+        alert('Por favor, preencha todos os campos');
+        return;
+      }
+      
+      const result = await loginUser(email, password);
+      if (result.success) {
+        window.location.href = 'home.html';
+      } else {
+        alert('Erro ao fazer login: ' + result.error);
+      }
+    }
+    
+    // Handle Signup
+    window.handleSignup = async function() {
+      const name = document.getElementById('signup-name').value;
+      const email = document.getElementById('signup-email').value;
+      const password = document.getElementById('signup-password').value;
+      const confirmPassword = document.getElementById('signup-confirm-password').value;
+      
+      if (!name || !email || !password || !confirmPassword) {
+        alert('Por favor, preencha todos os campos');
+        return;
+      }
+      
+      if (password !== confirmPassword) {
+        alert('As senhas não coincidem');
+        return;
+      }
+      
+      if (password.length < 6) {
+        alert('A senha deve ter pelo menos 6 caracteres');
+        return;
+      }
+      
+      const result = await registerUser(email, password, name);
+      if (result.success) {
+        alert('Conta criada com sucesso!');
+        window.location.href = 'home.html';
+      } else {
+        alert('Erro ao criar conta: ' + result.error);
+      }
+    }
+    
+    // Handle Google Login
+    window.handleGoogleLogin = async function() {
+      const result = await loginWithGoogle();
+      if (result.success) {
+        window.location.href = 'home.html';
+      } else {
+        alert('Erro ao fazer login com Google: ' + result.error);
+      }
+    }
+    
+    // Handle Facebook Login
+    window.handleFacebookLogin = async function() {
+      const result = await loginWithFacebook();
+      if (result.success) {
+        window.location.href = 'home.html';
+      } else {
+        alert('Erro ao fazer login com Facebook: ' + result.error);
+      }
+    }
+  </script>
+</body>
+</html>

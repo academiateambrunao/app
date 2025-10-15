@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Home - FitApp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#38e07b",
+            "background-light": "#f6f8f7",
+            "background-dark": "#122017",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+    }
+    body { min-height: max(884px, 100dvh); }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+  <div class="relative min-h-screen w-full flex flex-col">
+    <!-- Header -->
+    <header class="flex items-center justify-between p-4 sticky top-0 z-20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+      <div class="flex items-center gap-4">
+        <img id="user-avatar" alt="Avatar" class="h-10 w-10 rounded-full object-cover" src="https://via.placeholder.com/40"/>
+        <div>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Bem-vindo,</p>
+          <h1 id="user-name" class="text-lg font-bold text-gray-900 dark:text-white">Carregando...</h1>
+        </div>
+      </div>
+      <button onclick="window.location.href='ranking-foguinhos.html'" class="relative rounded-full p-2 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+        <span class="material-symbols-outlined text-gray-900 dark:text-white">whatshot</span>
+        <span class="absolute top-1 right-1 block h-2 w-2 rounded-full bg-primary"></span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow p-4">
+      <!-- Foguinhos Card -->
+      <section class="mb-6">
+        <div class="bg-gradient-to-br from-primary/20 to-primary/5 rounded-xl p-6 border border-primary/30">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Seus Foguinhos</p>
+              <h2 id="foguinhos-count" class="text-4xl font-bold text-gray-900 dark:text-white">0 🔥</h2>
+              <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Nível <span id="user-level">1</span></p>
+            </div>
+            <button onclick="window.location.href='frequencimetro.html'" class="px-4 py-2 bg-primary text-white rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+              Marcar Presença
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="mb-6">
+        <h2 class="text-xl font-semibold mb-4 text-gray-900 dark:text-white">Acesso Rápido</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <a href="treino-execucao.html" class="flex flex-col items-center justify-center gap-3 rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm hover:shadow-lg transition-shadow">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 text-primary">
+              <span class="material-symbols-outlined text-3xl">fitness_center</span>
+            </div>
+            <div class="text-center">
+              <h3 class="text-base font-semibold text-gray-900 dark:text-white">Meu Treino</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Treino de hoje</p>
+            </div>
+          </a>
+
+          <a href="loja.html" class="flex flex-col items-center justify-center gap-3 rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm hover:shadow-lg transition-shadow">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 text-primary">
+              <span class="material-symbols-outlined text-3xl">storefront</span>
+            </div>
+            <div class="text-center">
+              <h3 class="text-base font-semibold text-gray-900 dark:text-white">Loja</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Comprar produtos</p>
+            </div>
+          </a>
+
+          <a href="meu-plano.html" class="flex flex-col items-center justify-center gap-3 rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm hover:shadow-lg transition-shadow">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 text-primary">
+              <span class="material-symbols-outlined text-3xl">card_membership</span>
+            </div>
+            <div class="text-center">
+              <h3 class="text-base font-semibold text-gray-900 dark:text-white">Meu Plano</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Ver detalhes</p>
+            </div>
+          </a>
+
+          <a href="ranking-foguinhos.html" class="flex flex-col items-center justify-center gap-3 rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm hover:shadow-lg transition-shadow">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 text-primary">
+              <span class="material-symbols-outlined text-3xl">emoji_events</span>
+            </div>
+            <div class="text-center">
+              <h3 class="text-base font-semibold text-gray-900 dark:text-white">Ranking</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Ver posição</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Admin Section (if admin) -->
+      <section id="admin-section" class="mb-6 hidden">
+        <h2 class="text-xl font-semibold mb-4 text-gray-900 dark:text-white">Administração</h2>
+        <a href="painel-admin.html" class="flex items-center gap-4 rounded-xl bg-orange-500/10 p-4 shadow-sm hover:shadow-lg transition-shadow border border-orange-500/30">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-orange-500/20 text-orange-500">
+            <span class="material-symbols-outlined text-3xl">admin_panel_settings</span>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-gray-900 dark:text-white">Painel do Admin</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Gerenciar sistema</p>
+          </div>
+        </a>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="flex justify-around border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-2 py-2 mt-auto sticky bottom-0 z-20">
+      <a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary p-2" href="home.html">
+        <span class="material-symbols-outlined !text-3xl">home</span>
+        <p class="text-xs font-medium">Início</p>
+      </a>
+      <a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-500 dark:text-gray-400 p-2" href="gerenciamento-treinos.html">
+        <span class="material-symbols-outlined !text-3xl">fitness_center</span>
+        <p class="text-xs font-medium">Treino</p>
+      </a>
+      <a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-500 dark:text-gray-400 p-2" href="loja.html">
+        <span class="material-symbols-outlined !text-3xl">storefront</span>
+        <p class="text-xs font-medium">Loja</p>
+      </a>
+      <a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-500 dark:text-gray-400 p-2" href="perfil-usuario.html">
+        <span class="material-symbols-outlined !text-3xl">person</span>
+        <p class="text-xs font-medium">Perfil</p>
+      </a>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { checkAuth } from './js/auth.js';
+    import { getUserData } from './js/database.js';
+    
+    // Verificar autenticação
+    checkAuth(async (user) => {
+      if (!user) {
+        window.location.href = 'index.html';
+        return;
+      }
+      
+      // Carregar dados do usuário
+      const result = await getUserData(user.uid);
+      if (result.success) {
+        const userData = result.data;
+        document.getElementById('user-name').textContent = userData.fullName || 'Usuário';
+        document.getElementById('foguinhos-count').textContent = (userData.foguinhos || 0) + ' 🔥';
+        document.getElementById('user-level').textContent = userData.nivel || 1;
+        
+        // Mostrar seção admin se for admin
+        if (userData.role === 'admin') {
+          document.getElementById('admin-section').classList.remove('hidden');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
